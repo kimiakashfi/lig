@@ -1,0 +1,8 @@
+{
+  "name": "Remix: لیگ قهرمانان",
+  "description": "سامانه مدیریت عملکرد و پیش‌خوان لیگ قهرمانان سازمانی با رتبه‌بندی، پروفایل، مدیریت لیگ‌ها و مرکز اعلان‌ها",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

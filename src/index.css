@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", "Inter", sans-serif;
+  --font-display: "Hanken Grotesk", "Vazirmatn", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-surface-lowest: var(--surface-container-lowest);
+  --color-surface-low: var(--surface-container-low);
+  --color-surface-mid: var(--surface-container);
+  --color-surface-high: var(--surface-container-high);
+  --color-surface-highest: var(--surface-container-highest);
+
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+
+  --color-brand-primary: var(--primary);
+  --color-on-brand-primary: var(--on-primary);
+  --color-brand-primary-container: var(--primary-container);
+  --color-on-brand-primary-container: var(--on-primary-container);
+
+  --color-brand-secondary: var(--secondary);
+  --color-on-brand-secondary: var(--on-secondary);
+  --color-brand-secondary-container: var(--secondary-container);
+  --color-on-brand-secondary-container: var(--on-secondary-container);
+
+  --color-brand-tertiary: var(--tertiary);
+  --color-on-brand-tertiary: var(--on-tertiary);
+  --color-brand-tertiary-container: var(--tertiary-container);
+  --color-on-brand-tertiary-container: var(--on-tertiary-container);
+
+  --color-outline-main: var(--outline);
+  --color-outline-var: var(--outline-variant);
+
+  --color-bg-base: var(--bg-base);
+}
+
+/* ========================================================= */
+/* DARK THEME */
+/* ========================================================= */
+
+:root {
+
+  /* Background */
+
+  --bg-base: #0C1139;
+
+  /* Surface */
+
+  --surface-container-lowest: #0A0D30;
+  --surface-container-low: #131840;
+  --surface-container: #141F5D;
+  --surface-container-high: #172667;
+  --surface-container-highest: #192148;
+
+  /* Text */
+
+  --on-surface: #FFFFFF;
+  --on-surface-variant: #C2C6D6;
+
+  /* Primary */
+
+  --primary: #317DF4;
+  --on-primary: #FFFFFF;
+
+  --primary-container: #141F5D;
+  --on-primary-container: #D6E7FF;
+
+  /* Secondary */
+
+  --secondary: #FFC245;
+  --on-secondary: #44464F;
+
+  --secondary-container: #E29530;
+  --on-secondary-container: #FFF4D8;
+
+  /* Tertiary */
+
+  --tertiary: #3B71FF;
+  --on-tertiary: #FFFFFF;
+
+  --tertiary-container: #1A9F76;
+  --on-tertiary-container: #E7FFF6;
+
+  /* Accent */
+
+  --accent: #4BBEFF;
+
+  /* Purple Accent */
+
+  --purple: #764DBB;
+
+  /* Outline */
+
+  --outline: #8F95A8;
+  --outline-variant: #44464F;
+}
+
+/* ========================================================= */
+/* LIGHT THEME */
+/* ========================================================= */
+
+html.light {
+
+  /* Background */
+
+  --bg-base: #F9F9FF;
+
+  /* Surface */
+
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low: #FCFCFC;
+  --surface-container: #F2F2FF;
+  --surface-container-high: #EAEAFF;
+  --surface-container-highest: #D4D4FF;
+
+  /* Text */
+
+  --on-surface: #44464F;
+  --on-surface-variant: #767684;
+
+  /* Primary */
+
+  --primary: #8380FE;
+  --on-primary: #FFFFFF;
+
+  --primary-container: #D4D4FF;
+  --on-primary-container: #121792;
+
+  /* Secondary */
+
+  --secondary: #3E7CFC;
+  --on-secondary: #FFFFFF;
+
+  --secondary-container: #7C98FF;
+  --on-secondary-container: #FFFFFF;
+
+  /* Tertiary */
+
+  --tertiary: #A1EABE;
+  --on-tertiary: #226B48;
+
+  --tertiary-container: #C0F8D7;
+  --on-tertiary-container: #003620;
+
+  /* Accent */
+
+  --accent: #04BFDA;
+
+  /* Error / Warning */
+
+  --error: #F38B83;
+
+  /* Outline */
+
+  --outline: #767684;
+  --outline-variant: #C9E9EE;
+}
+
+/* ========================================================= */
+
+body {
+  font-family: "Vazirmatn", "Inter", sans-serif;
+  background: var(--bg-base);
+  color: var(--on-surface);
+  transition: .3s;
+}
+
+/* Glass Card */
+
+.glass-card {
+  background: rgba(19,24,64,.65);
+  backdrop-filter: blur(14px);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+html.light .glass-card{
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(201,233,238,.6);
+  box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+/* Scroll */
+
+::-webkit-scrollbar{
+  width:6px;
+  height:6px;
+}
+
+::-webkit-scrollbar-track{
+  background:transparent;
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--outline-variant);
+  border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:var(--outline);
+}
+
+/* Animation */
+
+@keyframes draw{
+  to{
+    stroke-dashoffset:0;
+  }
+}
+
+.sparkline-path{
+  stroke-dasharray:100;
+  stroke-dashoffset:100;
+  animation:draw 2s ease-out forwards;
+}
